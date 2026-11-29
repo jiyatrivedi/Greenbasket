@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GreenBasket — Freshness Delivered to Your Doorstep</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="theme.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="gb-page-enter">
+
+  <!-- Announcement Strip -->
+  <div class="gb-topbar">
+    <div class="gb-topbar-inner">
+      <span class="gb-topbar-pill">FRESH DROP</span>
+      <span>Free express delivery on orders above ₹499 • Use code <strong>FRESH15</strong> for instant savings</span>
+    </div>
+  </div>
+
+  <!-- Sticky Glassmorphic Header -->
+  <header class="gb-header">
+    <div class="top-nav">
+      <div class="gb-brand-wrap">
+        <a href="index.html" class="logo" aria-label="GreenBasket Home">
+          <img src="images/logo.png" alt="GreenBasket Logo">
+        </a>
+        <div class="gb-delivery-badge">
+          <i class="fa-solid fa-bolt"></i>
+          <span>Delivery in <strong>10–30 mins</strong> • Ahmedabad</span>
+        </div>
+      </div>
+
+      <div class="search-box">
+        <i class="fa-solid fa-magnifying-glass search-lead-icon"></i>
+        <input type="text" id="searchInput" placeholder="Search fresh fruits, dairy, snacks..." autocomplete="off">
+        <button type="button" id="searchBtn" aria-label="Search products">Search</button>
+        <div id="searchResults" class="search-results"></div>
+      </div>
+
+      <div class="nav-right">
+        <a href="wishlist.html" class="gb-icon-action wishlist-link" aria-label="Wishlist">
+          <i class="fa-regular fa-heart"></i>
+          <span class="action-label">Wishlist</span>
+          <span class="wishlist-count is-zero">0</span>
+        </a>
+
+        <a href="cart.html" class="gb-icon-action cart-wrapper" aria-label="Shopping Cart">
+          <i class="fa-solid fa-bag-shopping"></i>
+          <span class="action-label">Cart</span>
+          <span class="cart-count">0</span>
+        </a>
+
+        <button type="button" class="login-btn">
+          <i class="fa-regular fa-user"></i>
+          <span>Login</span>
+        </button>
+      </div>
+    </div>
+
+    <nav class="menu-nav" aria-label="Primary navigation">
+      <div class="menu-nav-inner">
+        <div class="menu-nav-links">
+          <a href="index.html" class="active">Home</a>
+          <a href="categories.html">All Categories</a>
+          <a href="categories.html?category=Fruits">Fruits</a>
+          <a href="categories.html?category=Vegetables">Vegetables</a>
+          <a href="categories.html?category=Dairy%20%26%20Eggs">Dairy &amp; Eggs</a>
+          <a href="orders.html">My Orders</a>
+          <a href="#contact">Contact</a>
+        </div>
+        <div class="menu-nav-meta">
+          <span><i class="fa-solid fa-leaf"></i> 100% Farm-Fresh Guarantee</span>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="gb-hero">
+      <div class="gb-container">
+        <div class="gb-hero-content">
+          <div class="gb-hero-eyebrow">
+            <span class="pulse-dot"></span>
+            <span>Farm-to-Kitchen Express Delivery</span>
+          </div>
+
+          <h1>Freshness Delivered to Your <em>Doorstep.</em></h1>
+
+          <p class="gb-hero-lead">
+            Handpicked organic vegetables, orchard-fresh fruits, artisan dairy, and everyday pantry essentials — curated daily and delivered in under 30 minutes.
+          </p>
+
+          <div class="gb-hero-actions">
+            <a href="categories.html" class="gb-btn-primary">
+              <span>Shop Fresh Now</span>
+              <i class="fa-solid fa-arrow-right"></i>
+            </a>
+            <a href="#categories" class="gb-btn-secondary">
+              <i class="fa-solid fa-grid-2"></i>
+              <span>Browse Categories</span>
+            </a>
+          </div>
+
+          <div class="gb-hero-stats">
+            <div class="gb-stat">
+              <strong>78+</strong>
+              <span>Curated Essentials</span>
+            </div>
+            <div class="gb-stat-divider"></div>
+            <div class="gb-stat">
+              <strong>10–30m</strong>
+              <span>Express Delivery</span>
+            </div>
+            <div class="gb-stat-divider"></div>
+            <div class="gb-stat">
+              <strong>4.9 <i class="fa-solid fa-star" style="color:var(--gb-amber);font-size:0.9rem;"></i></strong>
+              <span>Happy Shoppers</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Animated Promotional Banner Carousel -->
+    <section class="gift-slider-section reveal">
+      <div class="gb-container">
+        <div class="gb-section-head">
+          <div>
+            <span class="gb-kicker">Curated Aisles</span>
+            <h2>Fresh Picks &amp; Seasonal Offers</h2>
+          </div>
+          <div class="gb-slider-controls">
+            <button type="button" id="sliderPrev" class="gb-circle-btn" aria-label="Previous banner">
+              <i class="fa-solid fa-chevron-left"></i>
+            </button>
+            <button type="button" id="sliderNext" class="gb-circle-btn" aria-label="Next banner">
+              <i class="fa-solid fa-chevron-right"></i>
+            </button>
+          </div>
+        </div>
+
+        <div class="gift-slider" id="giftSlider">
+          <a href="categories.html?category=Vegetables" class="gift-card">
+            <img src="images/card1.png" alt="Fresh Vegetables Offer">
+          </a>
+          <a href="categories.html?category=Dairy%20%26%20Eggs" class="gift-card">
+            <img src="images/card2.png" alt="Dairy & Eggs Offer">
+          </a>
+          <a href="categories.html?category=Cold%20drinks%20%26%20juices" class="gift-card">
+            <img src="images/card3.png" alt="Cold Drinks & Juices Offer">
+          </a>
+          <a href="categories.html?category=Snacks" class="gift-card">
+            <img src="images/card4.png" alt="Snacks & Cravings Offer">
+          </a>
+          <a href="categories.html?category=Personal%20Care" class="gift-card">
+            <img src="images/card5.png" alt="Personal Care Offer">
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Shop by Category -->
+    <section class="categories reveal" id="categories">
+      <div class="gb-container">
+        <div class="gb-section-head">
+          <div>
+            <span class="gb-kicker">Explore Aisles</span>
+            <h2>Shop by Category</h2>
+          </div>
+          <a href="categories.html" class="view-all">View All Aisles <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+
+        <div class="category-grid">
+          <a href="categories.html?category=Fruits" class="cat-card reveal" style="transition-delay: 40ms;">
+            <div class="cat-img-wrap">
+              <img src="images/fruits.png" alt="Fresh Fruits">
+            </div>
+            <span class="cat-name">Fruits</span>
+            <span class="cat-count">15 items</span>
+          </a>
+
+          <a href="categories.html?category=Vegetables" class="cat-card reveal" style="transition-delay: 80ms;">
+            <div class="cat-img-wrap">
+              <img src="images/vegetables.png" alt="Fresh Vegetables">
+            </div>
+            <span class="cat-name">Vegetables</span>
+            <span class="cat-count">15 items</span>
+          </a>
+
+          <a href="categories.html?category=Dairy%20%26%20Eggs" class="cat-card reveal" style="transition-delay: 120ms;">
+            <div class="cat-img-wrap">
+              <img src="images/dairy.png" alt="Dairy & Eggs">
+            </div>
+            <span class="cat-name">Dairy &amp; Eggs</span>
+            <span class="cat-count">15 items</span>
+          </a>
+
+          <a href="categories.html?category=Cold%20drinks%20%26%20juices" class="cat-card reveal" style="transition-delay: 160ms;">
+            <div class="cat-img-wrap">
+              <img src="images/colddrinks.png" alt="Cold drinks & juices">
+            </div>
+            <span class="cat-name">Cold Drinks &amp; Juices</span>
+            <span class="cat-count">11 items</span>
+          </a>
+
+          <a href="categories.html?category=Snacks" class="cat-card reveal" style="transition-delay: 200ms;">
+            <div class="cat-img-wrap">
+              <img src="images/snacks.png" alt="Snacks">
+            </div>
+            <span class="cat-name">Snacks</span>
+            <span class="cat-count">12 items</span>
+          </a>
+
+          <a href="categories.html?category=Personal%20Care" class="cat-card reveal" style="transition-delay: 240ms;">
+            <div class="cat-img-wrap">
+              <img src="images/personal-care.png" alt="Personal Care">
+            </div>
+            <span class="cat-name">Personal Care</span>
+            <span class="cat-count">10 items</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Best-Selling & Trending Products -->
+    <section class="popular-products reveal" id="bestsellers">
+      <div class="gb-container">
+        <div class="gb-section-head">
+          <div>
+            <span class="gb-kicker">Customer Favorites</span>
+            <h2>Popular &amp; Best-Selling Products</h2>
+          </div>
+          <div class="gb-filter-tabs" role="tablist" aria-label="Filter home products">
+            <button type="button" class="gb-tab-btn active" data-filter="popular">Popular</button>
+            <button type="button" class="gb-tab-btn" data-filter="trending">Trending</button>
+            <button type="button" class="gb-tab-btn" data-filter="fresh">Farm Fresh</button>
+            <a href="categories.html" class="view-all">View All <i class="fa-solid fa-arrow-right"></i></a>
+          </div>
+        </div>
+
+        <div class="product-grid" id="homeProductGrid"></div>
+      </div>
+    </section>
+
+    <!-- Special Offers & Promotional Feature Cards -->
+    <section class="promo-section-wrap reveal">
+      <div class="gb-container">
+        <div class="gb-spotlight-banner">
+          <div class="gb-spotlight-copy">
+            <span class="gb-spotlight-pill">LIMITED TIME BUNDLE</span>
+            <h3>Save up to 25% on Daily Morning Essentials</h3>
+            <p>Stock up on fresh milk, farm vegetables, and breakfast favorites with zero packaging surcharges.</p>
+            <a href="categories.html?category=Dairy%20%26%20Eggs" class="gb-btn-lime">
+              <span>Explore Morning Basket</span>
+              <i class="fa-solid fa-arrow-right"></i>
+            </a>
+          </div>
+          <div class="gb-spotlight-visual">
+            <img src="images/offer.png" alt="Special Grocery Offers">
+          </div>
+        </div>
+
+        <div class="promo-section">
+          <a href="categories.html?category=Vegetables" class="promo-card reveal" style="transition-delay: 40ms;">
+            <div class="promo-text">
+              <span class="promo-tag">Lightning Fast</span>
+              <h3>10 Minute Delivery</h3>
+              <p>Fresh groceries dispatched from nearby dark stores</p>
+              <span class="promo-link">Order Now <i class="fa-solid fa-arrow-right"></i></span>
+            </div>
+            <img src="images/delivery-boy.png" alt="Fast Delivery">
+          </a>
+
+          <a href="categories.html?category=Fruits" class="promo-card reveal" style="transition-delay: 90ms;">
+            <div class="promo-text">
+              <span class="promo-tag">Daily Deals</span>
+              <h3>Best Offers</h3>
+              <p>Handpicked seasonal fruits at unbeatable prices</p>
+              <span class="promo-link">Shop Now <i class="fa-solid fa-arrow-right"></i></span>
+            </div>
+            <img src="images/offer.png" alt="Best Offers">
+          </a>
+
+          <a href="categories.html?category=Snacks" class="promo-card reveal" style="transition-delay: 140ms;">
+            <div class="promo-text">
+              <span class="promo-tag">Value Packs</span>
+              <h3>Combo Store</h3>
+              <p>Curated snack &amp; beverage bundles for movie nights</p>
+              <span class="promo-link">Explore <i class="fa-solid fa-arrow-right"></i></span>
+            </div>
+            <img src="images/combo.png" alt="Combo Store">
+          </a>
+
+          <a href="categories.html?category=Cold%20drinks%20%26%20juices" class="promo-card reveal" style="transition-delay: 190ms;">
+            <div class="promo-text">
+              <span class="promo-tag">Pantry Stockup</span>
+              <h3>Bulk Orders</h3>
+              <p>Save extra when stocking up for the whole week</p>
+              <span class="promo-link">Order Now <i class="fa-solid fa-arrow-right"></i></span>
+            </div>
+            <img src="images/box.png" alt="Bulk Orders">
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Trending Now Spotlight Row -->
+    <section class="gb-trending-section reveal">
+      <div class="gb-container">
+        <div class="gb-section-head">
+          <div>
+            <span class="gb-kicker">Just Restocked</span>
+            <h2>Trending Across Kitchens Today</h2>
+          </div>
+          <a href="categories.html" class="view-all">Explore All 78 Products <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+
+        <div class="product-grid" id="trendingProductGrid"></div>
+      </div>
+    </section>
+
+    <!-- Why Choose GreenBasket -->
+    <section class="features-section reveal" id="why-greenbasket">
+      <div class="gb-container">
+        <div class="gb-section-head centered">
+          <span class="gb-kicker">The GreenBasket Promise</span>
+          <h2>Why Households Choose GreenBasket</h2>
+          <p class="gb-section-sub">Every order is packed in temperature-controlled crates and checked for peak freshness before dispatch.</p>
+        </div>
+
+        <div class="features">
+          <div class="feature-box reveal" style="transition-delay: 40ms;">
+            <div class="feature-icon-wrap">
+              <img src="icons/truck.png" class="icon" alt="Free Delivery">
+            </div>
+            <h4>Free Express Delivery</h4>
+            <p>Complimentary doorstep delivery on every order above ₹499 with live order tracking.</p>
+          </div>
+
+          <div class="feature-box reveal" style="transition-delay: 100ms;">
+            <div class="feature-icon-wrap">
+              <img src="icons/clock.png" class="icon" alt="30 Min Delivery">
+            </div>
+            <h4>Under 30 Min Dispatch</h4>
+            <p>Hyperlocal fulfillment centers ensure chilled dairy and crisp produce arrive fast.</p>
+          </div>
+
+          <div class="feature-box reveal" style="transition-delay: 160ms;">
+            <div class="feature-icon-wrap">
+              <img src="icons/quality.png" class="icon" alt="Best Quality">
+            </div>
+            <h4>Farm-to-Table Quality</h4>
+            <p>Direct partnerships with local growers for residue-free, morning-harvested produce.</p>
+          </div>
+
+          <div class="feature-box reveal" style="transition-delay: 220ms;">
+            <div class="feature-icon-wrap">
+              <img src="icons/payment.png" class="icon" alt="Safe Payment">
+            </div>
+            <h4>100% Secure Checkout</h4>
+            <p>Seamless UPI, Card, and Cash on Delivery options with instant digital receipts.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Top Brands -->
+    <section class="top-brands reveal">
+      <div class="gb-container">
+        <div class="gb-section-head">
+          <div>
+            <span class="gb-kicker">Trusted Partners</span>
+            <h2>Top Brands We Carry</h2>
+          </div>
+          <a href="categories.html" class="view-all">Browse All Brands <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+
+        <div class="brands-grid">
+          <a href="categories.html?search=Amul" class="brand-card" title="Shop Amul">
+            <img src="images/amul-logo.png" alt="Amul">
+          </a>
+          <a href="categories.html?search=Chips" class="brand-card" title="Shop Lay's & Chips">
+            <img src="images/lays-logo.png" alt="Lay's">
+          </a>
+          <a href="categories.html?category=Personal%20Care" class="brand-card" title="Shop Personal Care">
+            <img src="images/dove-logo.png" alt="Dove">
+          </a>
+          <a href="categories.html?search=Coca%20Cola" class="brand-card" title="Shop Coca-Cola">
+            <img src="images/cocacola-logo.png" alt="Coca-Cola">
+          </a>
+          <a href="categories.html?search=Noodles" class="brand-card" title="Shop Noodles & Pantry">
+            <img src="images/maggie-logo.png" alt="Maggi">
+          </a>
+          <a href="categories.html?search=Biscuit" class="brand-card" title="Shop Biscuits & Bakery">
+            <img src="images/parle-logo.png" alt="Parle">
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Customer Testimonials -->
+    <section class="gb-testimonials reveal">
+      <div class="gb-container">
+        <div class="gb-section-head centered">
+          <span class="gb-kicker">Community Love</span>
+          <h2>Loved by Everyday Kitchens</h2>
+        </div>
+
+        <div class="testimonials-grid">
+          <article class="testimonial-card reveal" style="transition-delay: 40ms;">
+            <div class="testimonial-stars">
+              <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+            </div>
+            <p class="testimonial-quote">
+              “The vegetables actually look and taste freshly picked. My morning milk and apples arrived in 14 minutes flat, neatly packed without plastic clutter.”
+            </p>
+            <div class="testimonial-author">
+              <div class="author-avatar">AN</div>
+              <div>
+                <strong>Aarav Nair</strong>
+                <span>Verified Shopper • Navrangpura</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="testimonial-card reveal" style="transition-delay: 110ms;">
+            <div class="testimonial-stars">
+              <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+            </div>
+            <p class="testimonial-quote">
+              “GreenBasket makes weekly restocking effortless. Switching between categories, saving favorites to my wishlist, and checking out takes less than two minutes.”
+            </p>
+            <div class="testimonial-author">
+              <div class="author-avatar">MP</div>
+              <div>
+                <strong>Meera Patel</strong>
+                <span>Verified Shopper • Satellite</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="testimonial-card reveal" style="transition-delay: 180ms;">
+            <div class="testimonial-stars">
+              <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+            </div>
+            <p class="testimonial-quote">
+              “Consistent quality on paneer, curd, and exotic fruits like kiwi and dragon fruit. Easily my favorite grocery experience for busy weeknights.”
+            </p>
+            <div class="testimonial-author">
+              <div class="author-avatar">RK</div>
+              <div>
+                <strong>Rohan Kulkarni</strong>
+                <span>Verified Shopper • Prahlad Nagar</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Newsletter Subscription -->
+    <section class="gb-newsletter reveal">
+      <div class="gb-container">
+        <div class="newsletter-box">
+          <div class="newsletter-content">
+            <span class="gb-kicker light">Weekly Harvest Club</span>
+            <h2>Get Fresh Deals &amp; Seasonal Guides</h2>
+            <p>Join 15,000+ subscribers receiving weekly organic harvest drops, recipe ideas, and exclusive member discounts.</p>
+          </div>
+          <form id="newsletterForm" class="newsletter-form">
+            <input type="email" placeholder="Enter your email address" aria-label="Email address" required>
+            <button type="submit">
+              <span>Subscribe</span>
+              <i class="fa-solid fa-paper-plane"></i>
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Login Modal -->
+  <div class="login-modal" role="dialog" aria-modal="true" aria-labelledby="loginModalTitle">
+    <div class="login-card">
+      <button type="button" class="close-login" aria-label="Close login modal">&times;</button>
+      <img src="images/logo.png" alt="GreenBasket" class="login-logo">
+      <h2 id="loginModalTitle">Welcome Back</h2>
+      <p>Sign in with your mobile number to track orders &amp; checkout faster</p>
+      <div class="login-input-group">
+        <span class="login-prefix">+91</span>
+        <input type="tel" id="mobileNumber" maxlength="10" placeholder="Enter 10-digit mobile">
+      </div>
+      <div id="loginError" class="login-error"></div>
+      <button type="button" id="continueBtn">Continue to Account</button>
+      <p class="login-note">By continuing, you agree to GreenBasket's Terms &amp; Privacy Policy.</p>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-content">
+        <div class="footer-box">
+          <img src="images/logo.png" alt="GreenBasket Logo" class="footer-logo">
+          <p class="footer-brand-desc">
+            Fresh groceries, farm-picked produce, and everyday essentials delivered to your doorstep within minutes.
+          </p>
+          <div class="footer-socials" aria-label="Social media">
+            <a href="#contact" class="social-instagram" aria-label="Instagram" title="Instagram">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.75 2h8.5A5.75 5.75 0 0 1 22 7.75v8.5A5.75 5.75 0 0 1 16.25 22h-8.5A5.75 5.75 0 0 1 2 16.25v-8.5A5.75 5.75 0 0 1 7.75 2Zm0 1.8A3.95 3.95 0 0 0 3.8 7.75v8.5a3.95 3.95 0 0 0 3.95 3.95h8.5a3.95 3.95 0 0 0 3.95-3.95v-8.5a3.95 3.95 0 0 0-3.95-3.95h-8.5Zm9.65 1.55a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4ZM12 6.85a5.15 5.15 0 1 1 0 10.3 5.15 5.15 0 0 1 0-10.3Zm0 1.8a3.35 3.35 0 1 0 0 6.7 3.35 3.35 0 0 0 0-6.7Z"/></svg>
+            </a>
+            <a href="#contact" class="social-x" aria-label="X" title="X">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231 5.451-6.231Zm-1.161 17.52h1.833L7.084 4.126H5.117L17.083 19.77Z"/></svg>
+            </a>
+            <a href="#contact" class="social-facebook" aria-label="Facebook" title="Facebook">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 22v-8.2h2.75l.41-3.2H13.5V8.56c0-.93.26-1.56 1.59-1.56h1.7V4.14c-.3-.04-1.31-.14-2.49-.14-2.46 0-4.15 1.5-4.15 4.26v2.34H7.4v3.2h2.75V22h3.35Z"/></svg>
+            </a>
+            <a href="#contact" class="social-linkedin" aria-label="LinkedIn" title="LinkedIn">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.94 8.5H3.56V19.5h3.38V8.5ZM5.25 3.5a1.96 1.96 0 1 0 0 3.92 1.96 1.96 0 0 0 0-3.92ZM20.44 13.02c0-3.13-1.67-4.58-3.9-4.58-1.8 0-2.6.99-3.05 1.68V8.5h-3.38c.05.95 0 11 0 11h3.38v-6.14c0-.33.02-.66.12-.89.26-.66.86-1.34 1.86-1.34 1.31 0 1.84 1 1.84 2.47V19.5h3.38v-6.48h-.25Z"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="footer-box">
+          <h4>Quick Links</h4>
+          <a href="index.html">Home</a>
+          <a href="categories.html">Shop All Products</a>
+          <a href="wishlist.html">My Wishlist</a>
+          <a href="cart.html">Shopping Cart</a>
+          <a href="orders.html">Order History</a>
+          <a href="checkout.html">Checkout</a>
+        </div>
+
+        <div class="footer-box">
+          <h4>Categories</h4>
+          <a href="categories.html?category=Fruits">Fresh Fruits</a>
+          <a href="categories.html?category=Vegetables">Farm Vegetables</a>
+          <a href="categories.html?category=Dairy%20%26%20Eggs">Dairy &amp; Eggs</a>
+          <a href="categories.html?category=Cold%20drinks%20%26%20juices">Cold Drinks &amp; Juices</a>
+          <a href="categories.html?category=Snacks">Snacks &amp; Munchies</a>
+          <a href="categories.html?category=Personal%20Care">Personal Care</a>
+        </div>
+
+        <div class="footer-box" id="contact">
+          <h4>Contact Us</h4>
+          <div class="footer-contact-item">
+            <i class="fa-solid fa-location-dot"></i>
+            <span>Ahmedabad, Gujarat, India</span>
+          </div>
+          <div class="footer-contact-item">
+            <i class="fa-solid fa-phone"></i>
+            <span>+91 99999 99999</span>
+          </div>
+          <div class="footer-contact-item">
+            <i class="fa-solid fa-envelope"></i>
+            <span>support@greenbasket.com</span>
+          </div>
+          <div class="footer-contact-item">
+            <i class="fa-solid fa-clock"></i>
+            <span>Open Daily: 6:00 AM – 11:30 PM</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>© 2026 GreenBasket. All Rights Reserved.</p>
+        <p class="author">Designed &amp; Built by <strong>Jiya Trivedi</strong></p>
+      </div>
+    </div>
+  </footer>
+
+  <div id="gbToast" role="status" aria-live="polite"></div>
+
+  <script src="product.js" defer></script>
+  <script src="script.js" defer></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      if (typeof products === "undefined" || !window.GB) return;
+
+      const all = Object.values(products).flat();
+      const popularIds = [16, 31, 56, 46, 67, 68, 17, 33, 2, 69];
+      const trendingIds = [25, 26, 36, 39, 54, 60, 4, 21, 71, 75];
+
+      const homeGrid = document.getElementById("homeProductGrid");
+      const trendingGrid = document.getElementById("trendingProductGrid");
+
+      function renderHomeSet(mode) {
+        if (!homeGrid) return;
+        let list = [];
+        if (mode === "popular") {
+          list = popularIds.map((id) => all.find((p) => p.id === id)).filter(Boolean);
+        } else if (mode === "trending") {
+          list = all.filter((p) => p.badge === "Trending").slice(0, 10);
+        } else if (mode === "fresh") {
+          list = all.filter((p) => p.category === "Fruits" || p.category === "Vegetables").slice(0, 10);
+        }
+        homeGrid.innerHTML = list
+          .map((p, idx) => window.GB.createProductCardHTML(p, { btnClass: "add-btn", delayMs: (idx % 5) * 45 }))
+          .join("");
+        window.GB.syncCardStates();
+        window.GB.initScrollReveal();
+      }
+
+      renderHomeSet("popular");
+
+      if (trendingGrid) {
+        const trendingList = trendingIds.map((id) => all.find((p) => p.id === id)).filter(Boolean);
+        trendingGrid.innerHTML = trendingList
+          .map((p, idx) => window.GB.createProductCardHTML(p, { btnClass: "add-btn", delayMs: (idx % 5) * 45 }))
+          .join("");
+        window.GB.syncCardStates();
+        window.GB.initScrollReveal();
+      }
+
+      document.querySelectorAll(".gb-tab-btn").forEach((tab) => {
+        tab.addEventListener("click", () => {
+          document.querySelectorAll(".gb-tab-btn").forEach((t) => t.classList.remove("active"));
+          tab.classList.add("active");
+          renderHomeSet(tab.dataset.filter);
+        });
+      });
+    });
+  </script>
+</body>
+</html>

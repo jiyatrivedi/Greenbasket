@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Account — GreenBasket</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="theme.css">
+  <link rel="stylesheet" href="account.css">
+</head>
+<body class="gb-page-enter">
+
+  <div class="gb-topbar">
+    <div class="gb-topbar-inner">
+      <span class="gb-topbar-pill">MEMBER HUB</span>
+      <span>Manage your profile, saved delivery addresses, and order history</span>
+    </div>
+  </div>
+
+  <header class="gb-header">
+    <div class="top-nav">
+      <div class="gb-brand-wrap">
+        <a href="index.html" class="logo" aria-label="GreenBasket Home">
+          <img src="images/logo.png" alt="GreenBasket Logo">
+        </a>
+        <div class="gb-delivery-badge">
+          <i class="fa-solid fa-bolt"></i>
+          <span>Delivery in <strong>10–30 mins</strong> • Ahmedabad</span>
+        </div>
+      </div>
+
+      <div class="search-box">
+        <i class="fa-solid fa-magnifying-glass search-lead-icon"></i>
+        <input type="text" id="searchInput" placeholder="Search for products..." autocomplete="off">
+        <button type="button" id="searchBtn" aria-label="Search products">Search</button>
+        <div id="searchResults" class="search-results"></div>
+      </div>
+
+      <div class="nav-right">
+        <a href="wishlist.html" class="gb-icon-action wishlist-link" aria-label="Wishlist">
+          <i class="fa-regular fa-heart"></i>
+          <span class="action-label">Wishlist</span>
+          <span class="wishlist-count is-zero">0</span>
+        </a>
+
+        <a href="cart.html" class="gb-icon-action cart-wrapper" aria-label="Shopping Cart">
+          <i class="fa-solid fa-bag-shopping"></i>
+          <span class="action-label">Cart</span>
+          <span class="cart-count">0</span>
+        </a>
+
+        <button type="button" class="login-btn">
+          <i class="fa-regular fa-user"></i>
+          <span>Login</span>
+        </button>
+      </div>
+    </div>
+
+    <nav class="menu-nav" aria-label="Primary navigation">
+      <div class="menu-nav-inner">
+        <div class="menu-nav-links">
+          <a href="index.html">Home</a>
+          <a href="categories.html">All Categories</a>
+          <a href="wishlist.html">Wishlist</a>
+          <a href="cart.html">Cart</a>
+          <a href="orders.html">My Orders</a>
+        </div>
+        <div class="menu-nav-meta">
+          <span><i class="fa-solid fa-circle-user"></i> GreenBasket Member</span>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <div class="gb-container">
+      <div class="account-container">
+
+        <!-- Profile Card -->
+        <section class="profile-card">
+          <div class="profile-banner-bg"></div>
+          <div class="profile-body">
+            <div class="profile-image">
+              <i class="fa-solid fa-user"></i>
+            </div>
+
+            <div class="profile-info">
+              <span class="member-pill"><i class="fa-solid fa-leaf"></i> Fresh Club Member</span>
+              <h1>My Account</h1>
+              <h3 id="userMobile">Not Logged In</h3>
+              <p>Manage your orders, wishlist &amp; express delivery details</p>
+            </div>
+
+            <div class="profile-actions">
+              <button type="button" class="edit-btn" id="toggleEditProfileBtn" onclick="editProfile()">
+                <i class="fa-solid fa-pen"></i>
+                <span>Edit Mobile</span>
+              </button>
+              <button type="button" id="logoutBtn" class="logout-btn">
+                <i class="fa-solid fa-right-from-bracket"></i>
+                <span>Logout</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Inline Edit Profile Form -->
+          <div id="editProfileBox" class="inline-form-box" style="display:none;">
+            <input type="tel" id="newMobileInput" maxlength="10" placeholder="Enter new 10-digit mobile number">
+            <button type="button" onclick="saveProfileMobile()">Update Number</button>
+            <button type="button" class="cancel-inline-btn" onclick="cancelEditProfile()">Cancel</button>
+          </div>
+        </section>
+
+        <!-- Account Stats -->
+        <div class="account-stats">
+          <div class="stat-card">
+            <div class="stat-icon"><i class="fa-solid fa-box"></i></div>
+            <div>
+              <strong id="statOrdersCount">0</strong>
+              <span>Orders Placed</span>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon rose"><i class="fa-solid fa-heart"></i></div>
+            <div>
+              <strong id="statWishlistCount">0</strong>
+              <span>Saved Wishlist</span>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon amber"><i class="fa-solid fa-bag-shopping"></i></div>
+            <div>
+              <strong id="statCartCount">0</strong>
+              <span>Items in Cart</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Menu Cards -->
+        <div class="account-grid">
+          <a href="orders.html" class="account-card">
+            <div class="card-icon"><i class="fa-solid fa-box-open"></i></div>
+            <div class="card-copy">
+              <h4>My Orders</h4>
+              <p>Track deliveries and reorder past purchases</p>
+            </div>
+            <i class="fa-solid fa-chevron-right card-arrow"></i>
+          </a>
+
+          <a href="wishlist.html" class="account-card">
+            <div class="card-icon rose"><i class="fa-solid fa-heart"></i></div>
+            <div class="card-copy">
+              <h4>My Wishlist</h4>
+              <p>Quickly move your favourite groceries to cart</p>
+            </div>
+            <i class="fa-solid fa-chevron-right card-arrow"></i>
+          </a>
+
+          <a href="cart.html" class="account-card">
+            <div class="card-icon"><i class="fa-solid fa-cart-shopping"></i></div>
+            <div class="card-copy">
+              <h4>Shopping Cart</h4>
+              <p>Review items and proceed to express checkout</p>
+            </div>
+            <i class="fa-solid fa-chevron-right card-arrow"></i>
+          </a>
+
+          <div class="account-card address-card">
+            <div class="address-top">
+              <div class="card-icon"><i class="fa-solid fa-location-dot"></i></div>
+              <div class="card-copy">
+                <h4>Delivery Address</h4>
+                <p id="userAddress">Not added</p>
+              </div>
+              <button type="button" class="inline-action-btn" onclick="toggleAddressForm()">
+                <i class="fa-solid fa-pen-to-square"></i> Edit
+              </button>
+            </div>
+
+            <div id="addressBox" style="display:none;">
+              <input type="text" id="addressInput" placeholder="Enter your full delivery address">
+              <button type="button" onclick="saveAddress()">Save</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Login Modal -->
+  <div class="login-modal" role="dialog" aria-modal="true" aria-labelledby="loginModalTitle">
+    <div class="login-card">
+      <button type="button" class="close-login" aria-label="Close login modal">&times;</button>
+      <img src="images/logo.png" alt="GreenBasket Logo" class="login-logo">
+      <h2 id="loginModalTitle">Welcome Back</h2>
+      <p>Sign in with your mobile number to manage your account</p>
+      <div class="login-input-group">
+        <span class="login-prefix">+91</span>
+        <input type="tel" id="mobileNumber" maxlength="10" placeholder="Enter 10-digit mobile">
+      </div>
+      <div id="loginError" class="login-error"></div>
+      <button type="button" id="continueBtn">Continue to Account</button>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-bottom" style="padding-top:0;">
+        <p>© 2026 GreenBasket. All Rights Reserved.</p>
+        <p class="author">Designed &amp; Built by <strong>Jiya Trivedi</strong></p>
+      </div>
+    </div>
+  </footer>
+
+  <div id="gbToast" role="status" aria-live="polite"></div>
+
+  <script src="product.js"></script>
+  <script src="script.js"></script>
+  <script src="account.js"></script>
+</body>
+</html>

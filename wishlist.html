@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Wishlist — GreenBasket</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="theme.css">
+  <link rel="stylesheet" href="wishlist.css">
+</head>
+<body class="gb-page-enter">
+
+  <div class="gb-topbar">
+    <div class="gb-topbar-inner">
+      <span class="gb-topbar-pill">SAVED ITEMS</span>
+      <span>Your favourite farm-fresh essentials saved in one place</span>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="gb-header">
+    <div class="top-nav">
+      <div class="gb-brand-wrap">
+        <a href="index.html" class="logo" aria-label="GreenBasket Home">
+          <img src="images/logo.png" alt="GreenBasket Logo">
+        </a>
+        <div class="gb-delivery-badge">
+          <i class="fa-solid fa-bolt"></i>
+          <span>Delivery in <strong>10–30 mins</strong> • Ahmedabad</span>
+        </div>
+      </div>
+
+      <div class="search-box">
+        <i class="fa-solid fa-magnifying-glass search-lead-icon"></i>
+        <input type="text" id="searchInput" placeholder="Search for products..." autocomplete="off">
+        <button type="button" id="searchBtn" aria-label="Search products">Search</button>
+        <div id="searchResults" class="search-results"></div>
+      </div>
+
+      <div class="nav-right">
+        <a href="wishlist.html" class="gb-icon-action wishlist-link" aria-label="Wishlist">
+          <i class="fa-solid fa-heart" style="color:var(--gb-rose);"></i>
+          <span class="action-label">Wishlist</span>
+          <span class="wishlist-count is-zero">0</span>
+        </a>
+
+        <a href="cart.html" class="gb-icon-action cart-wrapper" aria-label="Shopping Cart">
+          <i class="fa-solid fa-bag-shopping"></i>
+          <span class="action-label">Cart</span>
+          <span class="cart-count">0</span>
+        </a>
+
+        <button type="button" class="login-btn">
+          <i class="fa-regular fa-user"></i>
+          <span>Login</span>
+        </button>
+      </div>
+    </div>
+
+    <nav class="menu-nav" aria-label="Primary navigation">
+      <div class="menu-nav-inner">
+        <div class="menu-nav-links">
+          <a href="index.html">Home</a>
+          <a href="categories.html">All Categories</a>
+          <a href="wishlist.html" class="active">Wishlist</a>
+          <a href="cart.html">Cart</a>
+          <a href="orders.html">My Orders</a>
+        </div>
+        <div class="menu-nav-meta">
+          <span><i class="fa-solid fa-heart"></i> Quick Add to Cart Anytime</span>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <div class="gb-container">
+      <section class="wishlist-section">
+        <div class="wishlist-header">
+          <div>
+            <span class="gb-kicker">Saved Collection</span>
+            <h2><i class="fa-solid fa-heart"></i> My Wishlist</h2>
+            <p>Move your saved favourites directly to your basket whenever you're ready</p>
+          </div>
+          <a href="categories.html" class="gb-outline-btn">
+            <i class="fa-solid fa-plus"></i>
+            <span>Explore More Groceries</span>
+          </a>
+        </div>
+
+        <div id="wishlistItems"></div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Login Modal -->
+  <div class="login-modal" role="dialog" aria-modal="true" aria-labelledby="loginModalTitle">
+    <div class="login-card">
+      <button type="button" class="close-login" aria-label="Close login modal">&times;</button>
+      <img src="images/logo.png" alt="GreenBasket Logo" class="login-logo">
+      <h2 id="loginModalTitle">Welcome Back</h2>
+      <p>Sign in with your mobile number to track orders &amp; checkout faster</p>
+      <div class="login-input-group">
+        <span class="login-prefix">+91</span>
+        <input type="tel" id="mobileNumber" maxlength="10" placeholder="Enter 10-digit mobile">
+      </div>
+      <div id="loginError" class="login-error"></div>
+      <button type="button" id="continueBtn">Continue to Account</button>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-content">
+        <div class="footer-box">
+          <img src="images/logo.png" alt="GreenBasket Logo" class="footer-logo">
+          <p class="footer-brand-desc">Fresh groceries, farm-picked produce, and everyday essentials delivered to your doorstep within minutes.</p>
+          <div class="footer-socials" aria-label="Social media">
+            <a href="index.html#contact" class="social-instagram" aria-label="Instagram" title="Instagram">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.75 2h8.5A5.75 5.75 0 0 1 22 7.75v8.5A5.75 5.75 0 0 1 16.25 22h-8.5A5.75 5.75 0 0 1 2 16.25v-8.5A5.75 5.75 0 0 1 7.75 2Zm0 1.8A3.95 3.95 0 0 0 3.8 7.75v8.5a3.95 3.95 0 0 0 3.95 3.95h8.5a3.95 3.95 0 0 0 3.95-3.95v-8.5a3.95 3.95 0 0 0-3.95-3.95h-8.5Zm9.65 1.55a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4ZM12 6.85a5.15 5.15 0 1 1 0 10.3 5.15 5.15 0 0 1 0-10.3Zm0 1.8a3.35 3.35 0 1 0 0 6.7 3.35 3.35 0 0 0 0-6.7Z"/></svg>
+            </a>
+            <a href="index.html#contact" class="social-x" aria-label="X" title="X">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231 5.451-6.231Zm-1.161 17.52h1.833L7.084 4.126H5.117L17.083 19.77Z"/></svg>
+            </a>
+            <a href="index.html#contact" class="social-facebook" aria-label="Facebook" title="Facebook">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 22v-8.2h2.75l.41-3.2H13.5V8.56c0-.93.26-1.56 1.59-1.56h1.7V4.14c-.3-.04-1.31-.14-2.49-.14-2.46 0-4.15 1.5-4.15 4.26v2.34H7.4v3.2h2.75V22h3.35Z"/></svg>
+            </a>
+            <a href="index.html#contact" class="social-linkedin" aria-label="LinkedIn" title="LinkedIn">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.94 8.5H3.56V19.5h3.38V8.5ZM5.25 3.5a1.96 1.96 0 1 0 0 3.92 1.96 1.96 0 0 0 0-3.92ZM20.44 13.02c0-3.13-1.67-4.58-3.9-4.58-1.8 0-2.6.99-3.05 1.68V8.5h-3.38c.05.95 0 11 0 11h3.38v-6.14c0-.33.02-.66.12-.89.26-.66.86-1.34 1.86-1.34 1.31 0 1.84 1 1.84 2.47V19.5h3.38v-6.48h-.25Z"/></svg>
+            </a>
+          </div>
+        </div>
+        <div class="footer-box">
+          <h4>Quick Links</h4>
+          <a href="index.html">Home</a>
+          <a href="categories.html">Shop All Products</a>
+          <a href="wishlist.html">My Wishlist</a>
+          <a href="cart.html">Shopping Cart</a>
+        </div>
+        <div class="footer-box">
+          <h4>Categories</h4>
+          <a href="categories.html?category=Fruits">Fresh Fruits</a>
+          <a href="categories.html?category=Vegetables">Farm Vegetables</a>
+          <a href="categories.html?category=Dairy%20%26%20Eggs">Dairy &amp; Eggs</a>
+          <a href="categories.html?category=Snacks">Snacks</a>
+        </div>
+        <div class="footer-box">
+          <h4>Contact Us</h4>
+          <div class="footer-contact-item"><i class="fa-solid fa-location-dot"></i><span>Ahmedabad, Gujarat, India</span></div>
+          <div class="footer-contact-item"><i class="fa-solid fa-phone"></i><span>+91 99999 99999</span></div>
+          <div class="footer-contact-item"><i class="fa-solid fa-envelope"></i><span>support@greenbasket.com</span></div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 GreenBasket. All Rights Reserved.</p>
+        <p class="author">Designed &amp; Built by <strong>Jiya Trivedi</strong></p>
+      </div>
+    </div>
+  </footer>
+
+  <div id="gbToast" role="status" aria-live="polite"></div>
+
+  <script src="product.js"></script>
+  <script src="script.js"></script>
+  <script src="wishlist.js"></script>
+</body>
+</html>

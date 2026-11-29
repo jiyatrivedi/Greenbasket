@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checkout — GreenBasket</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="theme.css">
+  <link rel="stylesheet" href="checkout.css">
+</head>
+<body class="gb-page-enter">
+
+  <div class="gb-topbar">
+    <div class="gb-topbar-inner">
+      <span class="gb-topbar-pill">SECURE CHECKOUT</span>
+      <span>256-bit Encrypted Payment • Instant Order Confirmation</span>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="gb-header">
+    <div class="top-nav">
+      <div class="gb-brand-wrap">
+        <a href="index.html" class="logo" aria-label="GreenBasket Home">
+          <img src="images/logo.png" alt="GreenBasket Logo">
+        </a>
+        <div class="gb-delivery-badge">
+          <i class="fa-solid fa-bolt"></i>
+          <span>Delivery in <strong>10–30 mins</strong> • Ahmedabad</span>
+        </div>
+      </div>
+
+      <div class="nav-right">
+        <a href="cart.html" class="gb-icon-action cart-wrapper" aria-label="Back to Cart">
+          <i class="fa-solid fa-bag-shopping"></i>
+          <span class="action-label">Cart</span>
+          <span class="cart-count">0</span>
+        </a>
+        <button type="button" class="login-btn">
+          <i class="fa-regular fa-user"></i>
+          <span>Login</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="gb-container">
+      <!-- Checkout Stepper -->
+      <div class="gb-steps-bar">
+        <a href="cart.html" class="gb-step done">
+          <span class="step-num"><i class="fa-solid fa-check"></i></span>
+          <span>Shopping Cart</span>
+        </a>
+        <div class="step-line"></div>
+        <div class="gb-step active">
+          <span class="step-num">2</span>
+          <span>Delivery &amp; Payment</span>
+        </div>
+        <div class="step-line"></div>
+        <div class="gb-step">
+          <span class="step-num">3</span>
+          <span>Confirmation</span>
+        </div>
+      </div>
+
+      <div class="checkout-container">
+        <div class="checkout-head">
+          <h2>Complete Your Order</h2>
+          <p>Enter your delivery details and choose your preferred payment method</p>
+        </div>
+
+        <div id="checkoutAlert" class="checkout-alert" role="alert" style="display:none;"></div>
+
+        <div class="checkout-grid">
+          <!-- Left Column: Delivery Form + Payment Options -->
+          <div class="checkout-forms">
+            <section class="address-box">
+              <div class="box-title-row">
+                <h3><i class="fa-solid fa-location-dot"></i> Delivery Information</h3>
+                <span class="eta-chip"><i class="fa-solid fa-clock"></i> Arrives in ~25 mins</span>
+              </div>
+
+              <div class="form-grid-2">
+                <div class="form-field">
+                  <label for="name">Full Name</label>
+                  <input type="text" id="name" placeholder="e.g. Aarav Nair" required>
+                </div>
+
+                <div class="form-field">
+                  <label for="mobile">Mobile Number</label>
+                  <input type="tel" id="mobile" maxlength="10" placeholder="10-digit mobile number" required>
+                </div>
+              </div>
+
+              <div class="form-field">
+                <label for="address">Street Address &amp; Landmark</label>
+                <textarea id="address" placeholder="House / Flat No., Society, Street, Landmark" required></textarea>
+              </div>
+
+              <div class="form-grid-2">
+                <div class="form-field">
+                  <label for="city">City</label>
+                  <input type="text" id="city" placeholder="e.g. Ahmedabad" required>
+                </div>
+
+                <div class="form-field">
+                  <label for="pincode">Pincode</label>
+                  <input type="text" id="pincode" maxlength="6" placeholder="6-digit pincode" required>
+                </div>
+              </div>
+            </section>
+
+            <section class="payment-box">
+              <h3><i class="fa-solid fa-credit-card"></i> Payment Method</h3>
+
+              <div class="payment-options-list">
+                <label class="payment-option">
+                  <input type="radio" name="payment" value="UPI Payment" checked>
+                  <span class="pay-icon"><i class="fa-solid fa-mobile-screen-button"></i></span>
+                  <span class="pay-copy">
+                    <strong>UPI Payment</strong>
+                    <small>Google Pay, PhonePe, Paytm, BHIM</small>
+                  </span>
+                </label>
+
+                <label class="payment-option">
+                  <input type="radio" name="payment" value="Credit / Debit Card">
+                  <span class="pay-icon"><i class="fa-regular fa-credit-card"></i></span>
+                  <span class="pay-copy">
+                    <strong>Credit / Debit Card</strong>
+                    <small>Visa, Mastercard, RuPay supported</small>
+                  </span>
+                </label>
+
+                <label class="payment-option">
+                  <input type="radio" name="payment" value="Cash On Delivery">
+                  <span class="pay-icon"><i class="fa-solid fa-money-bill-wave"></i></span>
+                  <span class="pay-copy">
+                    <strong>Cash On Delivery</strong>
+                    <small>Pay via cash or UPI QR at your doorstep</small>
+                  </span>
+                </label>
+              </div>
+            </section>
+          </div>
+
+          <!-- Right Column: Sticky Order Summary -->
+          <aside class="checkout-summary">
+            <h3>Order Summary</h3>
+            <div id="checkoutItemsList" class="checkout-items-list"></div>
+
+            <div class="summary-breakdown">
+              <div class="summary-line">
+                <span>Subtotal</span>
+                <span id="checkoutSubtotal">₹0</span>
+              </div>
+              <div class="summary-line">
+                <span>Delivery Fee</span>
+                <span id="checkoutDelivery">₹20</span>
+              </div>
+              <div class="summary-line green">
+                <span>Basket Discount</span>
+                <span id="checkoutDiscount">- ₹15</span>
+              </div>
+              <div class="summary-sep"></div>
+              <div class="summary-line grand">
+                <span>Total Payment</span>
+                <span id="grandTotal">₹0</span>
+              </div>
+            </div>
+
+            <button type="button" class="place-order-btn" onclick="placeOrder()">
+              <span>Place Order Now</span>
+              <i class="fa-solid fa-lock"></i>
+            </button>
+
+            <p class="checkout-guarantee">
+              <i class="fa-solid fa-shield-check"></i>
+              100% freshness guarantee • Easy doorstep returns
+            </p>
+          </aside>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Login Modal -->
+  <div class="login-modal" role="dialog" aria-modal="true" aria-labelledby="loginModalTitle">
+    <div class="login-card">
+      <button type="button" class="close-login" aria-label="Close login modal">&times;</button>
+      <img src="images/logo.png" alt="GreenBasket Logo" class="login-logo">
+      <h2 id="loginModalTitle">Sign In to Complete Order</h2>
+      <p>Enter your 10-digit mobile number to confirm delivery</p>
+      <div class="login-input-group">
+        <span class="login-prefix">+91</span>
+        <input type="tel" id="mobileNumber" maxlength="10" placeholder="Enter 10-digit mobile">
+      </div>
+      <div id="loginError" class="login-error"></div>
+      <button type="button" id="continueBtn">Sign In &amp; Continue</button>
+      <p class="login-note">Your order history &amp; saved addresses stay linked to your mobile.</p>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-bottom" style="padding-top:0;">
+        <p>© 2026 GreenBasket. All Rights Reserved.</p>
+        <p class="author">Designed &amp; Built by <strong>Jiya Trivedi</strong></p>
+      </div>
+    </div>
+  </footer>
+
+  <div id="gbToast" role="status" aria-live="polite"></div>
+
+  <script src="product.js"></script>
+  <script src="script.js"></script>
+  <script src="checkout.js"></script>
+</body>
+</html>

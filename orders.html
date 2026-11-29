@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Orders — GreenBasket</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="theme.css">
+  <link rel="stylesheet" href="orders.css">
+</head>
+<body class="gb-page-enter">
+
+  <div class="gb-topbar">
+    <div class="gb-topbar-inner">
+      <span class="gb-topbar-pill">ORDER HISTORY</span>
+      <span>Track active deliveries and reorder past favourites in one click</span>
+    </div>
+  </div>
+
+  <header class="gb-header">
+    <div class="top-nav">
+      <div class="gb-brand-wrap">
+        <a href="index.html" class="logo" aria-label="GreenBasket Home">
+          <img src="images/logo.png" alt="GreenBasket Logo">
+        </a>
+        <div class="gb-delivery-badge">
+          <i class="fa-solid fa-bolt"></i>
+          <span>Delivery in <strong>10–30 mins</strong> • Ahmedabad</span>
+        </div>
+      </div>
+
+      <div class="search-box">
+        <i class="fa-solid fa-magnifying-glass search-lead-icon"></i>
+        <input type="text" id="searchInput" placeholder="Search for products..." autocomplete="off">
+        <button type="button" id="searchBtn" aria-label="Search products">Search</button>
+        <div id="searchResults" class="search-results"></div>
+      </div>
+
+      <div class="nav-right">
+        <a href="wishlist.html" class="gb-icon-action wishlist-link" aria-label="Wishlist">
+          <i class="fa-regular fa-heart"></i>
+          <span class="action-label">Wishlist</span>
+          <span class="wishlist-count is-zero">0</span>
+        </a>
+
+        <a href="cart.html" class="gb-icon-action cart-wrapper" aria-label="Shopping Cart">
+          <i class="fa-solid fa-bag-shopping"></i>
+          <span class="action-label">Cart</span>
+          <span class="cart-count">0</span>
+        </a>
+
+        <button type="button" class="login-btn">
+          <i class="fa-regular fa-user"></i>
+          <span>Login</span>
+        </button>
+      </div>
+    </div>
+
+    <nav class="menu-nav" aria-label="Primary navigation">
+      <div class="menu-nav-inner">
+        <div class="menu-nav-links">
+          <a href="index.html">Home</a>
+          <a href="categories.html">All Categories</a>
+          <a href="wishlist.html">Wishlist</a>
+          <a href="cart.html">Cart</a>
+          <a href="orders.html" class="active">My Orders</a>
+        </div>
+        <div class="menu-nav-meta">
+          <span><i class="fa-solid fa-truck-fast"></i> Live Order Tracking</span>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <div class="gb-container">
+      <div class="orders-container">
+        <div class="page-header">
+          <div>
+            <span class="gb-kicker">Your Purchases</span>
+            <h1>My Orders</h1>
+          </div>
+          <a href="account.html" class="back-btn">
+            <i class="fa-solid fa-arrow-left"></i>
+            <span>Back to Account</span>
+          </a>
+        </div>
+
+        <div id="ordersList"></div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Login Modal -->
+  <div class="login-modal" role="dialog" aria-modal="true" aria-labelledby="loginModalTitle">
+    <div class="login-card">
+      <button type="button" class="close-login" aria-label="Close login modal">&times;</button>
+      <img src="images/logo.png" alt="GreenBasket Logo" class="login-logo">
+      <h2 id="loginModalTitle">Welcome Back</h2>
+      <p>Sign in with your mobile number to view your order history</p>
+      <div class="login-input-group">
+        <span class="login-prefix">+91</span>
+        <input type="tel" id="mobileNumber" maxlength="10" placeholder="Enter 10-digit mobile">
+      </div>
+      <div id="loginError" class="login-error"></div>
+      <button type="button" id="continueBtn">Continue to Account</button>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-bottom" style="padding-top:0;">
+        <p>© 2026 GreenBasket. All Rights Reserved.</p>
+        <p class="author">Designed &amp; Built by <strong>Jiya Trivedi</strong></p>
+      </div>
+    </div>
+  </footer>
+
+  <div id="gbToast" role="status" aria-live="polite"></div>
+
+  <script src="product.js"></script>
+  <script src="script.js"></script>
+  <script src="orders.js"></script>
+</body>
+</html>
